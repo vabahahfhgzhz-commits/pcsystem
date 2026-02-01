@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Sup1DDC | Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("sup1ddc-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial;
+      color: white;
+      backdrop-filter: blur(3px);
+    }
+
+    .login-box {
+      width: 420px;
+      margin: 120px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.65);
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px #8000ff;
+      text-align: center;
+    }
+
+    input, button {
+      width: 90%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #8a2be2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a855f7;
+    }
+
+    .switch {
+      margin-top: 10px;
+      cursor: pointer;
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>Sup1DDC</h1>
+    <h3 id="mode">เข้าสู่ระบบ</h3>
+
+    <input id="name" placeholder="ชื่อ (ใช้สมัครเท่านั้น)" style="display:none;">
+    <input id="email" placeholder="อีเมล">
+    <input id="password" placeholder="รหัสผ่าน" type="password">
+
+    <button onclick="submitForm()">ตกลง</button>
+
+    <p class="switch" onclick="toggle()">สมัครสมาชิก</p>
+  </div>
+
+  <script>
+    let registerMode = false;
+
+    function toggle() {
+      registerMode = !registerMode;
+      document.getElementById("name").style.display = registerMode ? "block" : "none";
+      document.getElementById("mode").innerText = registerMode ? "สมัครสมาชิก" : "เข้าสู่ระบบ";
+    }
+
+    async function submitForm() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!registerMode) {
+        // Login
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (!data.ok) return alert("อีเมลหรือรหัสผ่านผิด!");
+
+        if (data.admin) return location.href = "admin.html";
+
+        localStorage.setItem("user", JSON.stringify(data.user));
+        location.href = "dashboard.html";
+      } else {
+        // Register
+        const name = document.getElementById("name").value;
+
+        const res = await fetch("/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, name })
+        });
+
+        const d = await res.json();
+        if (d.ok) {
+          alert("สมัครเสร็จแล้ว ไปล็อกอินได้เลย!");
+          toggle();
+        } else {
+          alert("สมัครไม่ได้: " + d.msg);
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

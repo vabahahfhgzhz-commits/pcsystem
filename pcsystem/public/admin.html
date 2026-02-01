@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <style>
+    body {
+      background: #0f0022;
+      color: white;
+      font-family: Arial;
+    }
+    .pc {
+      background: #1c0033;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #7c3aed;
+    }
+    input {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: #9333ea;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>แอดมินปรับเวลาคอม</h1>
+
+<div id="list"></div>
+
+<script>
+  async function load() {
+    const pcs = await (await fetch("/computers")).json();
+
+    let div = document.getElementById("list");
+    div.innerHTML = "";
+
+    pcs.forEach(pc => {
+      div.innerHTML += `
+        <div class="pc">
+          <h3>เครื่อง ${pc.id}</h3>
+          <p>${pc.spec}</p>
+          <input id="ex${pc.id}" value="${pc.expire}">
+          <button onclick="save(${pc.id})">บันทึก</button>
+        </div>
+      `;
+    });
+  }
+
+  async function save(id) {
+    const expire = document.getElementById("ex" + id).value;
+
+    await fetch("/admin/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, expire })
+    });
+
+    alert("อัปเดตแล้ว!");
+  }
+
+  load();
+</script>
+
+</body>
+</html>

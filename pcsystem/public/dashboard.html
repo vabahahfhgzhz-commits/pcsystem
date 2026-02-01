@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เลือกคอม</title>
+  <style>
+    body {
+      background: #0b0015;
+      color: white;
+      font-family: Arial;
+      padding: 20px;
+    }
+    h1 { text-align: center; }
+    .pc {
+      background: #1a0033;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #6d28d9;
+    }
+    button {
+      padding: 10px;
+      background: #9333ea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>เลือกเครื่องที่ต้องการจอง</h1>
+
+<div id="list"></div>
+
+<script>
+  let user = JSON.parse(localStorage.getItem("user"));
+  if (!user) location.href = "index.html";
+
+  async function loadPC() {
+    const res = await fetch("/computers");
+    const pcs = await res.json();
+
+    const div = document.getElementById("list");
+    div.innerHTML = "";
+
+    pcs.forEach(pc => {
+      div.innerHTML += `
+        <div class="pc">
+          <h3>เครื่อง ${pc.id}</h3>
+          <p>${pc.spec}</p>
+          <p>หมดอายุ: ${pc.expire}</p>
+
+          <select id="day${pc.id}">
+            <option value="1">1 วัน</option>
+            <option value="7">7 วัน</option>
+          </select>
+
+          <br><br>
+          <input type="file" id="slip${pc.id}">
+          <br><br>
+
+          <button onclick="book(${pc.id})">จองเครื่องนี้</button>
+        </div>
+      `;
+    });
+  }
+
+  async function book(id) {
+    const days = document.getElementById(`day${id}`).value;
+    const slip = document.getElementById(`slip${id}`).files[0];
+
+    let form = new FormData();
+    form.append("userId", user.id);
+    form.append("computerId", id);
+    form.append("days", days);
+    form.append("slip", slip);
+
+    const res = await fetch("/book", {
+      method: "POST",
+      body: form
+    });
+
+    const d = await res.json();
+    if (d.ok) alert("จองสำเร็จ! รอแอดมินตรวจสอบ");
+  }
+
+  loadPC();
+</script>
+
+</body>
+</html>

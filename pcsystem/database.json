@@ -1,0 +1,25 @@
+{
+  "admin": {
+    "username": "Sup1",
+    "password": "Domlove12345678"
+  },
+  "users": [],
+  "computers": [
+    { "id": 1, "spec": "E5 2686V4 36/72 / SSD 1TB / RAM 128 / RTX2060s ชน 3050", "price_day": 150, "price_week": 1000, "expire": "1 19:00", "status": "available" },
+    { "id": 2, "spec": "E5 2686V4 36/72 / SSD 1800GB / RAM 128 / GTX1080ti", "price_day": 160, "price_week": 1100, "expire": "1 13:00", "status": "available" },
+    { "id": 3, "spec": "E5 2690v4 / SSD1TB / RAM64 / RX570", "price_day": 90, "price_week": 630, "expire": "5 22:00", "status": "available" },
+    { "id": 4, "spec": "i7 5930k / SSD512 / RAM32 / GTX970 ชน1650", "price_week": 400, "expire": "ปรับปรุง", "status": "fix" },
+    { "id": 5, "spec": "E5 2690v4 / SSD512 / RAM64 / RX580", "price_day": 90, "price_week": 630, "expire": "5 21:00", "status": "available" },
+    { "id": 6, "spec": "E5 2697v4 / SSD512 / RAM64 / RX580", "price_week": 650, "expire": "12 01:00", "status": "available" },
+    { "id": 7, "spec": "i7 5930k / SSD480 / RAM32 / RX580 4GB", "price_week": 400, "expire": "5 02:00", "status": "available" },
+    { "id": 8, "spec": "E5 2690v4 / SSD512 / RAM64 / RX580", "price_day": 90, "price_week": 630, "expire": "6 23:00", "status": "available" },
+    { "id": 9, "spec": "E5 2690v4 / SSD512 / RAM64 / RX570", "price_day": 90, "price_week": 630, "expire": "ปรับปรุง", "status": "fix" },
+    { "id": 10, "spec": "E5 2690v4 / SSD512 / RAM64 / RX570", "price_day": 90, "price_week": 630, "expire": "2 22:00", "status": "available" },
+    { "id": 11, "spec": "E5 2699v3 / SSD512 / RAM64 / RX570", "price_day": 90, "price_week": 630, "expire": "31 21:00", "status": "available" },
+    { "id": 12, "spec": "E5 2686v4 / SSD1TB / RAM128 / GTX1080ti", "price_day": 160, "price_week": 1100, "expire": "ว่าง", "status": "available" },
+    { "id": 13, "spec": "E5 2690v4 / SSD512 / RAM64 / RX570", "price_day": 90, "price_week": 630, "expire": "ว่าง", "status": "available" },
+    { "id": 14, "spec": "E5 2690v4 / SSD512 / RAM64 / RX580", "price_day": 90, "price_week": 630, "expire": "ว่าง", "status": "available" },
+    { "id": 15, "spec": "E5 2690v4 / SSD512 / RAM64 / RX580", "price_day": 90, "price_week": 630, "expire": "2 23:30", "status": "available" }
+  ],
+  "bookings": []
+}
